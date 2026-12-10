@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RHYTHM STUDIO — Dance at the Speed of Rhythm</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;1,500;1,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ================= STUDENT / PUBLIC SITE VIEW ================= -->
+  <div id="public-site">
+    <header class="navbar">
+      <a href="#home" class="brand">
+        <span class="brand-dot"></span>
+        <span>RHYTHM STUDIO</span>
+      </a>
+
+      <nav class="nav-links">
+        <a href="#home" class="nav-link active" data-i18n="navHome">Home</a>
+        <a href="#instructors" class="nav-link" data-i18n="navInstructors">Instructors</a>
+        <a href="#classes" class="nav-link" data-i18n="navClasses">Trial Classes</a>
+        <a href="#bookings" class="nav-link" data-i18n="navBookings">My Bookings</a>
+      </nav>
+
+      <div class="nav-actions">
+        <div class="lang-switch" role="group" aria-label="Language switcher">
+          <button type="button" class="lang-btn active" data-lang="en">EN</button>
+          <button type="button" class="lang-btn" data-lang="ko">한국어</button>
+          <button type="button" class="lang-btn" data-lang="zh">中文</button>
+        </div>
+        <button type="button" id="open-admin-login-btn" class="admin-login-pill" data-i18n="navAdmin">Admin Login</button>
+      </div>
+    </header>
+
+    <main>
+      <!-- HERO SECTION -->
+      <section id="home" class="hero">
+        <div class="hero-glow"></div>
+        <div class="hero-inner">
+          <div class="location-badge" data-i18n="heroBadge">BUSAN · SEOUL DANCE COLLECTIVE</div>
+
+          <h1 class="hero-title">
+            <span class="hero-title-sans" data-i18n="heroLine1">Dance at the Speed</span>
+            <span class="hero-title-serif" data-i18n="heroLine2">of Rhythm.</span>
+          </h1>
+
+          <div class="hero-grid">
+            <div class="hero-metrics-col left">
+              <div class="metric-item">
+                <div class="metric-value"><span class="accent">10%</span> OFF</div>
+                <div class="metric-label" data-i18n="metric1Label">First Trial Class (₩31,500)</div>
+              </div>
+              <div class="metric-item">
+                <div class="metric-value" data-i18n="metric2Value">4 Styles</div>
+                <div class="metric-label" data-i18n="metric2Label">Hip-hop · K-Pop · Choreo · Urban</div>
+              </div>
+            </div>
+
+            <div class="hero-center-col">
+              <p class="hero-subtitle" data-i18n="heroSubtitle">
+                Step onto the floor with zero pressure. Book your spot in Beginner or Intermediate trial sessions, track approval in real time, and feel every beat.
+              </p>
+
+              <a href="#classes" class="play-cta" aria-label="Explore Trial Schedule">
+                <span class="play-ring">
+                  <span class="play-circle">
+                    <svg viewBox="0 0 24 24" width="22" height="22" fill="#061016">
+                      <polygon points="8,5 19,12 8,19"></polygon>
+                    </svg>
+                  </span>
+                </span>
+                <span class="play-caption" data-i18n="heroCta">EXPLORE TRIAL SCHEDULE</span>
+              </a>
+            </div>
+
+            <div class="hero-metrics-col right">
+              <div class="metric-item">
+                <div class="metric-value" data-i18n="metric3Value">2 Levels</div>
+                <div class="metric-label" data-i18n="metric3Label">Beginner &amp; Intermediate</div>
+              </div>
+              <div class="metric-item">
+                <div class="metric-value">3-Lang</div>
+                <div class="metric-label">EN · 한국어 · 中文</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- INSTRUCTORS SECTION -->
+      <section id="instructors" class="section">
+        <div class="container">
+          <div class="section-header">
+            <span class="section-eyebrow" data-i18n="instEyebrow">RESIDENT ARTISTS</span>
+            <h2 class="section-title" data-i18n="instTitle">Meet Our Instructors</h2>
+            <p class="section-desc" data-i18n="instDesc">Train directly with Busan &amp; Seoul active choreographers and check their latest dance reels on Instagram.</p>
+          </div>
+          <div id="instructors-grid" class="instructors-grid"></div>
+        </div>
+      </section>
+
+      <!-- TRIAL CLASSES SECTION -->
+      <section id="classes" class="section">
+        <div class="container">
+          <div class="section-header">
+            <span class="section-eyebrow" data-i18n="classEyebrow">WEEKLY TRIAL SESSIONS</span>
+            <h2 class="section-title" data-i18n="classTitle">Choose Your Trial Class</h2>
+            <p class="section-desc" data-i18n="classDesc">Fixed weekly schedule across 4 signature styles. Standard ₩35,000 — ₩31,500 (10% OFF) for first-time trial students.</p>
+          </div>
+
+          <div class="filter-bar">
+            <div class="filter-group" id="style-filters">
+              <button type="button" class="filter-chip active" data-style="ALL" data-i18n="filterAllStyles">All Styles</button>
+              <button type="button" class="filter-chip" data-style="Hip-hop">Hip-hop</button>
+              <button type="button" class="filter-chip" data-style="K-Pop">K-Pop</button>
+              <button type="button" class="filter-chip" data-style="Choreo">Choreo</button>
+              <button type="button" class="filter-chip" data-style="Urban">Urban</button>
+            </div>
+            <div class="filter-group" id="level-filters">
+              <button type="button" class="filter-chip active" data-level="ALL" data-i18n="filterAllLevels">All Levels</button>
+              <button type="button" class="filter-chip" data-level="Beginner" data-i18n="levelBeginner">Beginner</button>
+              <button type="button" class="filter-chip" data-level="Intermediate" data-i18n="levelIntermediate">Intermediate</button>
+            </div>
+          </div>
+
+          <div id="classes-grid" class="classes-grid"></div>
+        </div>
+      </section>
+
+      <!-- MY BOOKINGS SECTION (HIDDEN UNTIL PHONE NUMBER IS KEYED IN) -->
+      <section id="bookings" class="section">
+        <div class="container">
+          <div class="section-header">
+            <span class="section-eyebrow" data-i18n="bookEyebrow">STATUS TRACKER</span>
+            <h2 class="section-title" data-i18n="bookTitle">My Trial Bookings</h2>
+            <p class="section-desc" data-i18n="bookDesc">Enter the 8 digits of your phone number (010-xxxx xxxx) to view your booking and approval status.</p>
+          </div>
+
+          <div class="lookup-card">
+            <label class="lookup-label" data-i18n="lookupLabel">Enter Your Registered Phone Number</label>
+            <div class="phone-box-group" id="lookup-phone-group">
+              <span class="phone-prefix">010 -</span>
+              <div class="digit-cluster">
+                <input type="text" inputmode="numeric" maxlength="1" class="digit-box lookup-digit" aria-label="Phone digit 1" />
+                <input type="text" inputmode="numeric" maxlength="1" class="digit-box lookup-digit" aria-label="Phone digit 2" />
+                <input type="text" inputmode="numeric" maxlength="1" class="digit-box lookup-digit" aria-label="Phone digit 3" />
+                <input type="text" inputmode="numeric" maxlength="1" class="digit-box lookup-digit" aria-label="Phone digit 4" />
+              </div>
+              <span class="phone-space"> </span>
+              <div class="digit-cluster">
+                <input type="text" inputmode="numeric" maxlength="1" class="digit-box lookup-digit" aria-label="Phone digit 5" />
+                <input type="text" inputmode="numeric" maxlength="1" class="digit-box lookup-digit" aria-label="Phone digit 6" />
+                <input type="text" inputmode="numeric" maxlength="1" class="digit-box lookup-digit" aria-label="Phone digit 7" />
+                <input type="text" inputmode="numeric" maxlength="1" class="digit-box lookup-digit" aria-label="Phone digit 8" />
+              </div>
+              <button type="button" id="clear-lookup-btn" class="ghost-btn small" data-i18n="clearBtn">Clear</button>
+            </div>
+            <p class="phone-hint" id="lookup-status-hint" data-i18n="lookupHint">No bookings are shown until all 8 digits of your phone number are entered.</p>
+          </div>
+
+          <!-- Empty before 8 digits are keyed in -->
+          <div id="my-bookings-list" class="bookings-list"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer-inner">
+        <div>
+          <strong class="brand-footer"><span class="brand-dot"></span> RHYTHM STUDIO</strong>
+          <p class="footer-sub" data-i18n="footerTag">Dance at the speed of rhythm · Busan &amp; Seoul, South Korea</p>
+        </div>
+        <div class="footer-note" data-i18n="footerPay">Front-desk payment upon arrival · 15 mins early check-in</div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ================= DEDICATED ADMIN WORKSPACE (STANDALONE VIEW) ================= -->
+  <div id="admin-workspace" class="admin-workspace hidden">
+    <header class="admin-topbar">
+      <div class="admin-brand">
+        <span class="brand-dot"></span>
+        <span>RHYTHM STUDIO</span>
+        <span class="admin-badge">ADMIN CONSOLE</span>
+      </div>
+
+      <nav class="admin-tabs" role="tablist">
+        <button type="button" class="admin-tab active" data-admin-tab="approvals" data-i18n="tabApprovals">Trial Approvals</button>
+        <button type="button" class="admin-tab" data-admin-tab="instructors" data-i18n="tabInstructors">Edit Instructors</button>
+        <button type="button" class="admin-tab" data-admin-tab="classes" data-i18n="tabClasses">Edit Trial Classes</button>
+      </nav>
+
+      <div class="admin-topbar-actions">
+        <div class="lang-switch" role="group" aria-label="Admin language switcher">
+          <button type="button" class="lang-btn active" data-lang="en">EN</button>
+          <button type="button" class="lang-btn" data-lang="ko">한국어</button>
+          <button type="button" class="lang-btn" data-lang="zh">中文</button>
+        </div>
+        <button type="button" id="admin-logout-btn" class="danger-btn small" data-i18n="adminLogout">Log Out</button>
+      </div>
+    </header>
+
+    <main class="admin-main container">
+      <!-- TAB 1: TRIAL APPROVALS -->
+      <section id="admin-panel-approvals" class="admin-panel">
+        <div class="admin-panel-head">
+          <div>
+            <h1 class="admin-heading" data-i18n="adminApprovalTitle">Trial Class Sign-Up Approvals</h1>
+            <p class="admin-sub" data-i18n="adminApprovalSub">Review student registrations, approve trial spots, reject requests, or cancel previously approved bookings.</p>
+          </div>
+          <div class="admin-stats-row" id="admin-stats"></div>
+        </div>
+
+        <div class="admin-filter-row">
+          <button type="button" class="filter-chip active" data-booking-filter="ALL" data-i18n="filterAll">All</button>
+          <button type="button" class="filter-chip" data-booking-filter="Pending" data-i18n="statusPending">Pending</button>
+          <button type="button" class="filter-chip" data-booking-filter="Approved" data-i18n="statusApproved">Approved</button>
+          <button type="button" class="filter-chip" data-booking-filter="Rejected" data-i18n="statusRejected">Rejected</button>
+        </div>
+
+        <div class="table-wrap">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th data-i18n="thStudent">Student Name</th>
+                <th data-i18n="thPhone">Phone (010-xxxx xxxx)</th>
+                <th data-i18n="thClass">Trial Class</th>
+                <th data-i18n="thSchedule">Schedule &amp; Studio</th>
+                <th data-i18n="thStatus">Status</th>
+                <th data-i18n="thActions">Approval Actions</th>
+              </tr>
+            </thead>
+            <tbody id="admin-bookings-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- TAB 2: INSTRUCTOR EDITING PAGE -->
+      <section id="admin-panel-instructors" class="admin-panel hidden">
+        <div class="admin-panel-head">
+          <div>
+            <h1 class="admin-heading" data-i18n="adminInstTitle">Instructor Directory &amp; Instagram Editor</h1>
+            <p class="admin-sub" data-i18n="adminInstSub">Add, update, or remove studio instructors and their public Instagram handles.</p>
+          </div>
+        </div>
+
+        <form id="instructor-editor-form" class="editor-card">
+          <input type="hidden" id="edit-inst-id" />
+          <div class="editor-grid">
+            <div class="form-field">
+              <label for="inst-name-input" data-i18n="labelInstName">Instructor Name</label>
+              <input type="text" id="inst-name-input" placeholder="e.g. Minji Kang" required />
+            </div>
+            <div class="form-field">
+              <label for="inst-style-input" data-i18n="labelInstStyle">Specialty Style</label>
+              <select id="inst-style-input" required>
+                <option value="K-Pop">K-Pop</option>
+                <option value="Hip-hop">Hip-hop</option>
+                <option value="Choreo">Choreo</option>
+                <option value="Urban">Urban</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="inst-ig-input" data-i18n="labelInstIg">Instagram Handle</label>
+              <input type="text" id="inst-ig-input" placeholder="@minji.moves" required />
+            </div>
+            <div class="form-field">
+              <label for="inst-bio-input" data-i18n="labelInstBio">Short Bio</label>
+              <input type="text" id="inst-bio-input" placeholder="Lead performance director · 7 yrs experience" required />
+            </div>
+          </div>
+          <div class="editor-actions">
+            <button type="submit" class="primary-btn" id="save-inst-btn" data-i18n="saveInstBtn">Save Instructor</button>
+            <button type="button" class="ghost-btn hidden" id="cancel-inst-edit-btn" data-i18n="cancelEditBtn">Cancel Edit</button>
+          </div>
+        </form>
+
+        <div class="table-wrap">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th data-i18n="labelInstName">Instructor Name</th>
+                <th data-i18n="labelInstStyle">Specialty Style</th>
+                <th data-i18n="labelInstIg">Instagram Handle</th>
+                <th data-i18n="labelInstBio">Short Bio</th>
+                <th data-i18n="thActions">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="admin-instructors-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- TAB 3: CLASS EDITING PAGE -->
+      <section id="admin-panel-classes" class="admin-panel hidden">
+        <div class="admin-panel-head">
+          <div>
+            <h1 class="admin-heading" data-i18n="adminClassTitle">Trial Class Schedule Editor</h1>
+            <p class="admin-sub" data-i18n="adminClassSub">Create, edit, or delete predefined trial classes shown to students.</p>
+          </div>
+        </div>
+
+        <form id="class-editor-form" class="editor-card">
+          <input type="hidden" id="edit-class-id" />
+          <div class="editor-grid">
+            <div class="form-field">
+              <label for="class-title-input" data-i18n="labelClassTitle">Class Title</label>
+              <input type="text" id="class-title-input" placeholder="e.g. K-Pop Idol Point Choreography" required />
+            </div>
+            <div class="form-field">
+              <label for="class-style-input" data-i18n="labelClassStyle">Dance Style</label>
+              <select id="class-style-input" required>
+                <option value="K-Pop">K-Pop</option>
+                <option value="Hip-hop">Hip-hop</option>
+                <option value="Choreo">Choreo</option>
+                <option value="Urban">Urban</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="class-level-input" data-i18n="labelClassLevel">Level</label>
+              <select id="class-level-input" required>
+                <option value="Beginner">Beginner</option>
+                <option value="Intermediate">Intermediate</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="class-instructor-input" data-i18n="labelClassInst">Instructor</label>
+              <select id="class-instructor-input" required></select>
+            </div>
+            <div class="form-field">
+              <label for="class-day-input" data-i18n="labelClassDay">Day &amp; Time (KST)</label>
+              <input type="text" id="class-day-input" placeholder="e.g. Tue · 19:00 - 20:15" required />
+            </div>
+            <div class="form-field">
+              <label for="class-room-input" data-i18n="labelClassRoom">Studio Room</label>
+              <input type="text" id="class-room-input" placeholder="e.g. Studio A (Neon Hall)" required />
+            </div>
+          </div>
+          <div class="editor-actions">
+            <button type="submit" class="primary-btn" id="save-class-btn" data-i18n="saveClassBtn">Save Trial Class</button>
+            <button type="button" class="ghost-btn hidden" id="cancel-class-edit-btn" data-i18n="cancelEditBtn">Cancel Edit</button>
+          </div>
+        </form>
+
+        <div class="table-wrap">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th data-i18n="labelClassTitle">Class Title</th>
+                <th data-i18n="labelClassStyle">Style / Level</th>
+                <th data-i18n="labelClassInst">Instructor</th>
+                <th data-i18n="labelClassDay">Schedule</th>
+                <th data-i18n="labelClassRoom">Studio</th>
+                <th data-i18n="thActions">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="admin-classes-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ================= TRIAL SIGN-UP MODAL ================= -->
+  <div id="signup-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="signup-modal-title">
+    <div class="modal-card">
+      <button type="button" class="modal-close" id="close-signup-modal" aria-label="Close">×</button>
+      <span class="section-eyebrow" data-i18n="modalEyebrow">TRIAL CLASS REGISTRATION</span>
+      <h3 id="signup-modal-title" class="modal-title">Book Trial Session</h3>
+      <div id="modal-class-summary" class="modal-summary"></div>
+
+      <form id="trial-signup-form" novalidate>
+        <input type="hidden" id="signup-class-id" />
+
+        <div class="form-field">
+          <label for="student-name" data-i18n="labelStudentName">Full Name</label>
+          <input type="text" id="student-name" placeholder="e.g. Kim Jisoo / Alex Chen" required />
+        </div>
+
+        <div class="form-field">
+          <label data-i18n="labelStudentPhone">Phone Number (010-xxxx xxxx)</label>
+          <div class="phone-box-group" id="signup-phone-group">
+            <span class="phone-prefix">010 -</span>
+            <div class="digit-cluster">
+              <input type="text" inputmode="numeric" maxlength="1" class="digit-box signup-digit" aria-label="Phone digit 1" />
+              <input type="text" inputmode="numeric" maxlength="1" class="digit-box signup-digit" aria-label="Phone digit 2" />
+              <input type="text" inputmode="numeric" maxlength="1" class="digit-box signup-digit" aria-label="Phone digit 3" />
+              <input type="text" inputmode="numeric" maxlength="1" class="digit-box signup-digit" aria-label="Phone digit 4" />
+            </div>
+            <span class="phone-space"> </span>
+            <div class="digit-cluster">
+              <input type="text" inputmode="numeric" maxlength="1" class="digit-box signup-digit" aria-label="Phone digit 5" />
+              <input type="text" inputmode="numeric" maxlength="1" class="digit-box signup-digit" aria-label="Phone digit 6" />
+              <input type="text" inputmode="numeric" maxlength="1" class="digit-box signup-digit" aria-label="Phone digit 7" />
+              <input type="text" inputmode="numeric" maxlength="1" class="digit-box signup-digit" aria-label="Phone digit 8" />
+            </div>
+          </div>
+          <small class="field-subhint" data-i18n="phoneAutoHint">Auto-advances to the next digit as you type.</small>
+        </div>
+
+        <p id="signup-error" class="error-text hidden"></p>
+
+        <button type="submit" class="primary-btn full-width" data-i18n="submitBookingBtn">Confirm Trial Sign-Up</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ================= ADMIN LOGIN MODAL ================= -->
+  <div id="admin-login-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="admin-login-title">
+    <div class="modal-card small-modal">
+      <button type="button" class="modal-close" id="close-admin-login-modal" aria-label="Close">×</button>
+      <span class="section-eyebrow">STAFF ACCESS</span>
+      <h3 id="admin-login-title" class="modal-title" data-i18n="adminLoginTitle">Admin Login</h3>
+
+      <form id="admin-login-form">
+        <div class="form-field">
+          <label for="admin-id-input" data-i18n="labelAdminId">Admin ID</label>
+          <input type="text" id="admin-id-input" autocomplete="username" placeholder="admin" required />
+        </div>
+        <div class="form-field">
+          <label for="admin-pw-input" data-i18n="labelAdminPw">Password</label>
+          <input type="password" id="admin-pw-input" autocomplete="current-password" placeholder="••••••••••" required />
+        </div>
+        <p id="admin-login-error" class="error-text hidden" data-i18n="adminLoginErr">Invalid ID or password.</p>
+        <button type="submit" class="primary-btn full-width" data-i18n="adminEnterBtn">Enter Admin Console</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
