@@ -115,6 +115,16 @@ const I18N = {
     classEyebrow: "WEEKLY TRIAL SESSIONS",
     classTitle: "Choose Your Trial Class",
     classDesc: "Fixed weekly schedule across 4 signature styles. Standard ₩35,000 — ₩31,500 (10% OFF) for first-time trial students.",
+    searchCategoryLabel: "Search Category",
+    searchCatAll: "All Categories",
+    searchCatInstructor: "Instructor",
+    searchCatLevel: "Level",
+    searchCatType: "Types of Class",
+    searchPlaceholderAll: "Search by instructor, level, or class type...",
+    searchPlaceholderInstructor: "Search instructor name (e.g. Minji, Sora)...",
+    searchPlaceholderLevel: "Search level (e.g. Beginner, Intermediate)...",
+    searchPlaceholderType: "Search class type or title (e.g. K-Pop, Hip-hop, Choreo, Urban)...",
+    noMatchingClasses: "No trial classes match your search or selected filters.",
     filterAllStyles: "All Styles",
     filterAllLevels: "All Levels",
     levelBeginner: "Beginner",
@@ -211,6 +221,16 @@ const I18N = {
     classEyebrow: "주간 체험 세션",
     classTitle: "체험 클래스 선택",
     classDesc: "4가지 대표 장르의 고정 시간표입니다. 정가 ₩35,000 → 첫 체험 할인가 ₩31,500 (10% OFF).",
+    searchCategoryLabel: "검색 카테고리",
+    searchCatAll: "전체 카테고리",
+    searchCatInstructor: "강사명",
+    searchCatLevel: "난이도 (Level)",
+    searchCatType: "클래스 종류 (장르)",
+    searchPlaceholderAll: "강사명, 난이도 또는 클래스 종류로 검색...",
+    searchPlaceholderInstructor: "강사 이름을 입력하세요 (예: Minji, Sora)...",
+    searchPlaceholderLevel: "난이도를 입력하세요 (예: Beginner, 입문, 중급)...",
+    searchPlaceholderType: "클래스 종류나 제목을 입력하세요 (예: K-Pop, Hip-hop, Choreo)...",
+    noMatchingClasses: "검색어 또는 선택한 필터와 일치하는 체험 클래스가 없습니다.",
     filterAllStyles: "전체 장르",
     filterAllLevels: "전체 레벨",
     levelBeginner: "입문 (Beginner)",
@@ -307,6 +327,16 @@ const I18N = {
     classEyebrow: "每周体验课程",
     classTitle: "选择您的体验课程",
     classDesc: "4大核心舞种固定课表。原价 ₩35,000 — 首次体验立减 10% 仅需 ₩31,500。",
+    searchCategoryLabel: "搜索分类",
+    searchCatAll: "全部分类",
+    searchCatInstructor: "导师",
+    searchCatLevel: "级别",
+    searchCatType: "课程类型",
+    searchPlaceholderAll: "按导师、级别或课程类型搜索...",
+    searchPlaceholderInstructor: "输入导师姓名（例如 Minji, Sora）...",
+    searchPlaceholderLevel: "输入级别（例如 Beginner, 初级, 中级）...",
+    searchPlaceholderType: "输入课程类型或名称（例如 K-Pop, Hip-hop, Choreo）...",
+    noMatchingClasses: "没有符合搜索条件或筛选条件的体验课程。",
     filterAllStyles: "全部舞种",
     filterAllLevels: "全部级别",
     levelBeginner: "初级 (Beginner)",
@@ -408,6 +438,8 @@ if (!localStorage.getItem(STORAGE_KEYS.bookings)) saveStorage(STORAGE_KEYS.booki
 
 let selectedStyleFilter = "ALL";
 let selectedLevelFilter = "ALL";
+let searchCategory = "all";
+let searchQuery = "";
 let adminBookingFilter = "ALL";
 
 function t(key) {
@@ -485,6 +517,20 @@ function clearPhoneInputs(inputs) {
 }
 
 /* ================= TRANSLATION APPLICATION ================= */
+function updateSearchPlaceholder() {
+  const input = document.getElementById("class-search-input");
+  if (!input) return;
+  if (searchCategory === "instructor") {
+    input.placeholder = t("searchPlaceholderInstructor");
+  } else if (searchCategory === "level") {
+    input.placeholder = t("searchPlaceholderLevel");
+  } else if (searchCategory === "type") {
+    input.placeholder = t("searchPlaceholderType");
+  } else {
+    input.placeholder = t("searchPlaceholderAll");
+  }
+}
+
 function applyLanguage(lang) {
   currentLang = lang;
   localStorage.setItem(STORAGE_KEYS.lang, lang);
@@ -500,6 +546,7 @@ function applyLanguage(lang) {
     }
   });
 
+  updateSearchPlaceholder();
   renderInstructors();
   renderClasses();
   renderMyBookings();
@@ -552,13 +599,44 @@ function renderInstructors() {
     .join("");
 }
 
+function matchesClassSearch(cls) {
+  const q = searchQuery.trim().toLowerCase();
+  if (!q) return true;
+
+  const localizedLevel = cls.level === "Beginner" ? t("levelBeginner") : t("levelIntermediate");
+  const levelSearchText = `${cls.level} ${localizedLevel} 입문 초급 중급`.toLowerCase();
+  const typeSearchText = `${cls.style} ${cls.title}`.toLowerCase();
+  const instructorSearchText = `${cls.instructor}`.toLowerCase();
+
+  if (searchCategory === "instructor") {
+    return instructorSearchText.includes(q);
+  }
+  if (searchCategory === "level") {
+    return levelSearchText.includes(q);
+  }
+  if (searchCategory === "type") {
+    return typeSearchText.includes(q);
+  }
+  return (
+    instructorSearchText.includes(q) ||
+    levelSearchText.includes(q) ||
+    typeSearchText.includes(q)
+  );
+}
+
 function renderClasses() {
   const grid = document.getElementById("classes-grid");
   const filtered = classes.filter((cls) => {
     const styleMatch = selectedStyleFilter === "ALL" || cls.style === selectedStyleFilter;
     const levelMatch = selectedLevelFilter === "ALL" || cls.level === selectedLevelFilter;
-    return styleMatch && levelMatch;
+    const searchMatch = matchesClassSearch(cls);
+    return styleMatch && levelMatch && searchMatch;
   });
+
+  if (filtered.length === 0) {
+    grid.innerHTML = `<div class="empty-state-box">${t("noMatchingClasses")}</div>`;
+    return;
+  }
 
   grid.innerHTML = filtered
     .map((cls) => {
@@ -922,6 +1000,33 @@ document.addEventListener("DOMContentLoaded", () => {
     btn.addEventListener("click", () => applyLanguage(btn.dataset.lang));
   });
 
+  // Multi-category search bar controls
+  const searchCatSelect = document.getElementById("class-search-category");
+  const searchTextInput = document.getElementById("class-search-input");
+  const clearSearchBtn = document.getElementById("clear-class-search-btn");
+
+  searchCatSelect.addEventListener("change", (e) => {
+    searchCategory = e.target.value;
+    updateSearchPlaceholder();
+    renderClasses();
+    searchTextInput.focus();
+  });
+
+  searchTextInput.addEventListener("input", (e) => {
+    searchQuery = e.target.value;
+    clearSearchBtn.classList.toggle("hidden", searchQuery.length === 0);
+    renderClasses();
+  });
+
+  clearSearchBtn.addEventListener("click", () => {
+    searchQuery = "";
+    searchTextInput.value = "";
+    clearSearchBtn.classList.add("hidden");
+    renderClasses();
+    searchTextInput.focus();
+  });
+
+  // Public class filter chips
   document.querySelectorAll("#style-filters .filter-chip").forEach((chip) => {
     chip.addEventListener("click", () => {
       document.querySelectorAll("#style-filters .filter-chip").forEach((c) => c.classList.remove("active"));
